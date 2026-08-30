@@ -22,10 +22,14 @@ const client = new MongoClient(uri, {
   }
 });
 
-async function run() {
-  try {
+//async function run() {
+ // try {
     // Connect the client to the server	(optional starting in v4.7)
-    await client.connect();
+   // await client.connect();
+
+   client.connect(() => {
+    console.log('connecting to mongo db')
+   }).catch(console.dir)
 
      const db = client.db("legalease");
      const lawyerCollection = db.collection("lawyer-hiring");
@@ -539,13 +543,13 @@ app.get("/hirings/lawyer/:email", async (req, res) => {
 
     // Send a ping to confirm a successful connection
    // await client.db("admin").command({ ping: 1 });
-    console.log("Pinged your deployment. You successfully connected to MongoDB!");
-  } finally {
+   // console.log("Pinged your deployment. You successfully connected to MongoDB!");
+  //} finally {
     // Ensures that the client will close when you finish/error
    // await client.close();
-  }
-}
-run().catch(console.dir);
+ // }
+//}
+//run().catch(console.dir);
 
 app.get('/', (req,res) => {
     res.send('server is running fine')
@@ -558,3 +562,5 @@ app.get('/', (req,res) => {
 app.listen(PORT, ()=> {
     console.log(`Server running on port ${PORT}`)
 })
+
+module.exports = app;
